@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Teoria baz danych</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-content">
+    <h1>Teoria baz danych</h1>
+    <p>Poznaj podstawy projektowania i zarządzania bazami danych</p>
+  </div>
+</header>
+
+<nav class="navbar">
+  <a href="#wstep">Wstęp</a>
+  <a href="#bd">Baza danych</a>
+  <a href="#szbd">SZBD</a>
+  <a href="#pojecia">Pojęcia</a>
+  <a href="#klucze">Klucze</a>
+  <a href="#relacje">Relacje</a>
+  <a href="#integralnosc">Integralność</a>
+  <a href="#normalizacja">Normalizacja</a>
+  <a href="#anomalia">Anomalie</a>
+  <a href="#erd">ERD</a>
+  <a href="#architektura">Architektura</a>
+  <a href="#systemy">Systemy</a>
+  <a href="#quiz">Quiz</a>
+</nav>
+
+<main>
+
+<section id="wstep" class="section">
+  <h2>Wstęp</h2>
+  <p>
+    Bazy danych stanowią fundament współczesnych systemów informatycznych. 
+    Ich głównym zadaniem jest bezpieczne i uporządkowane przechowywanie informacji 
+    oraz zapewnienie szybkiego dostępu do danych.
+  </p>
+  <p>
+    Dzięki bazom danych możliwe jest efektywne przetwarzanie ogromnych zbiorów informacji 
+    w sposób spójny, kontrolowany i odporny na błędy. Współczesne aplikacje, 
+    od mediów społecznościowych po systemy bankowe, nie mogłyby funkcjonować bez nich.
+  </p>
+  <div class="example">
+    <strong>Ciekawostka:</strong> Pierwsze systemy baz danych powstały w latach 60. XX wieku, 
+    a dzisiaj największe bazy danych na świecie przechowują petabajty informacji!
+  </div>
+</section>
+
+<section id="bd" class="section">
+  <h2>Baza danych</h2>
+
+  <h3>Definicja</h3>
+  <p>
+    Baza danych to logicznie uporządkowany zbiór danych dotyczących określonej dziedziny, 
+    zapisany w postaci umożliwiającej jego przetwarzanie przez system komputerowy. 
+    Dane w bazie są zorganizowane w struktury, które ułatwiają ich wyszukiwanie i analizę.
+  </p>
+
+  <h3>Najważniejsze cechy baz danych</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>Trwałość</h4>
+      <p>Dane są przechowywane w pamięci trwałej i nie giną po wyłączeniu systemu</p>
+    </div>
+    <div class="card">
+      <h4>Niezależność</h4>
+      <p>Struktura danych jest oddzielona od aplikacji korzystających z bazy</p>
+    </div>
+    <div class="card">
+      <h4>Integralność</h4>
+      <p>Dane są spójne, poprawne i zgodne z ustalonymi regułami</p>
+    </div>
+    <div class="card">
+      <h4>Bezpieczeństwo</h4>
+      <p>Kontrola dostępu, szyfrowanie i regularne kopie zapasowe</p>
+    </div>
+    <div class="card">
+      <h4>Wielodostęp</h4>
+      <p>Jednoczesna praca wielu użytkowników bez konfliktów</p>
+    </div>
+    <div class="card">
+      <h4>Wydajność</h4>
+      <p>Szybkie wyszukiwanie i przetwarzanie dużych zbiorów danych</p>
+    </div>
+  </div>
+
+  <div class="example">
+    <strong>Przykład:</strong> Baza danych sklepu internetowego przechowuje informacje 
+    o klientach, zamówieniach, produktach, płatnościach i dostawach w powiązanych ze sobą tabelach.
+  </div>
+</section>
+
+<section id="szbd" class="section">
+  <h2>SZBD / DBMS</h2>
+
+  <p>
+    SZBD (System Zarządzania Bazą Danych), ang. DBMS (Database Management System), 
+    to zaawansowane oprogramowanie pośredniczące pomiędzy użytkownikiem a bazą danych. 
+    Dzięki SZBD nie musimy bezpośrednio manipulować plikami na dysku.
+  </p>
+
+  <h3>Główne zadania SZBD</h3>
+  <ul class="list">
+    <li><strong>Tworzenie i modyfikacja struktur</strong> - definiowanie tabel, relacji i indeksów</li>
+    <li><strong>Przetwarzanie zapytań</strong> - obsługa języka SQL i optymalizacja wydajności</li>
+    <li><strong>Kontrola integralności</strong> - zapewnienie spójności i poprawności danych</li>
+    <li><strong>Zarządzanie współbieżnością</strong> - obsługa wielu użytkowników jednocześnie</li>
+    <li><strong>Ochrona danych</strong> - autoryzacja, szyfrowanie i tworzenie kopii zapasowych</li>
+    <li><strong>Odzyskiwanie po awarii</strong> - przywracanie danych po błędach systemu</li>
+  </ul>
+
+  <h3>Operacje CRUD</h3>
+  <ul class="list">
+    <li><strong>Create</strong> - dodawanie nowych rekordów do bazy danych</li>
+    <li><strong>Read</strong> - odczyt i wyszukiwanie danych</li>
+    <li><strong>Update</strong> - modyfikacja istniejących danych</li>
+    <li><strong>Delete</strong> - usuwanie niepotrzebnych danych</li>
+  </ul>
+</section>
+
+<section id="pojecia" class="section">
+  <h2>Podstawowe pojęcia</h2>
+
+  <h3>Encja</h3>
+  <p>
+    Encja to obiekt świata rzeczywistego, który jest opisywany w bazie danych 
+    za pomocą zestawu atrybutów. W modelu relacyjnym encja jest reprezentowana jako tabela.
+  </p>
+  <div class="example">
+    <strong>Przykład:</strong> Encja "Uczeń" może być reprezentowana jako tabela 
+    zawierająca informacje o uczniach.
+  </div>
+
+  <h3>Atrybut</h3>
+  <p>
+    Atrybut to cecha lub właściwość encji. Każdy atrybut ma określony typ danych 
+    (np. tekst, liczba, data) oraz dziedzinę określającą dopuszczalne wartości.
+  </p>
+  <div class="example">
+    <strong>Przykład:</strong> Atrybuty encji "Uczeń" to: id_ucznia, imię, nazwisko, data_urodzenia.
+  </div>
+
+  <h3>Rekord (krotka)</h3>
+  <p>
+    Rekord, nazywany również krotką, to pojedynczy wiersz tabeli zawierający 
+    komplet informacji o jednym konkretnym obiekcie. Każdy rekord jest unikalny.
+  </p>
+
+  <h3>Dziedzina atrybutu</h3>
+  <p>
+    Dziedzina określa zbiór dopuszczalnych wartości, jakie może przyjmować dany atrybut. 
+    Pomaga to w zapewnieniu poprawności danych.
+  </p>
+  <div class="example">
+    <strong>Przykład:</strong> Dziedzina atrybutu "ocena" to liczby od 1 do 6, 
+    a dziedzina "płeć" to wartości: M, K.
+  </div>
+</section>
+
+<section id="klucze" class="section">
+  <h2>Klucze</h2>
+
+  <h3>Klucz główny (Primary Key)</h3>
+  <p>
+    Klucz główny to atrybut lub zestaw atrybutów służący do jednoznacznej 
+    identyfikacji każdego rekordu w tabeli. Jest to fundament relacyjnych baz danych.
+  </p>
+  <ul class="list">
+    <li><strong>Unikalność</strong> - każda wartość musi być unikalna w całej tabeli</li>
+    <li><strong>Brak wartości NULL</strong> - klucz główny nie może być pusty</li>
+    <li><strong>Niezmienność</strong> - wartość klucza nie powinna się zmieniać w czasie</li>
+    <li><strong>Prostota</strong> - powinien być możliwie krótki i prosty</li>
+  </ul>
+  <div class="example">
+    <strong>Przykład:</strong> W tabeli "Uczniowie" kluczem głównym może być id_ucznia, 
+    ponieważ każdy uczeń ma unikalny identyfikator.
+  </div>
+
+  <h3>Klucz obcy (Foreign Key)</h3>
+  <p>
+    Klucz obcy to atrybut w jednej tabeli, który wskazuje na klucz główny w innej tabeli. 
+    Umożliwia tworzenie powiązań (relacji) pomiędzy tabelami i jest podstawą 
+    relacyjnego modelu danych.
+  </p>
+  <div class="example">
+    <strong>Przykład:</strong> W tabeli "Oceny" atrybut uczen_id jest kluczem obcym 
+    wskazującym na klucz główny w tabeli "Uczniowie".
+  </div>
+</section>
+
+<section id="relacje" class="section">
+  <h2>Relacje między tabelami</h2>
+
+  <p>
+    Relacje definiują sposób, w jaki tabele są ze sobą powiązane. 
+    Prawidłowe zdefiniowanie relacji jest kluczowe dla integralności danych.
+  </p>
+
+  <h3>Typy relacji</h3>
+  <ul class="list">
+    <li><strong>1 : 1 (jeden do jednego)</strong> - jeden rekord w tabeli A jest powiązany 
+    z dokładnie jednym rekordem w tabeli B (np. osoba i jej paszport)</li>
+    <li><strong>1 : n (jeden do wielu)</strong> - jeden rekord w tabeli A może być powiązany 
+    z wieloma rekordami w tabeli B (np. klient i jego zamówienia)</li>
+    <li><strong>n : m (wiele do wielu)</strong> - wiele rekordów w tabeli A może być powiązanych 
+    z wieloma rekordami w tabeli B (np. uczniowie i przedmioty)</li>
+  </ul>
+
+  <h3>Tabela łącznikowa</h3>
+  <p>
+    Relacja wiele do wielu (n:m) wymaga zastosowania tabeli łącznikowej, 
+    która zawiera klucze obce do obu tabel. Dzięki temu relacja n:m jest 
+    rozbijana na dwie relacje 1:n.
+  </p>
+  <div class="example">
+    <strong>Przykład:</strong> Relacja między uczniami a przedmiotami wymaga tabeli 
+    "Zapisy", która przechowuje pary (uczeń_id, przedmiot_id).
+  </div>
+
+  <h3>Tabela słownikowa</h3>
+  <p>
+    Tabela słownikowa przechowuje stały zbiór wartości używanych w systemie, 
+    takich jak statusy zamówień, role użytkowników czy kategorie produktów.
+  </p>
+</section>
+
+<section id="integralnosc" class="section">
+  <h2>Integralność danych</h2>
+
+  <p>
+    Integralność danych oznacza zapewnienie, że dane w bazie są poprawne, 
+    spójne i zgodne z ustalonymi regułami biznesowymi.
+  </p>
+
+  <h3>Rodzaje integralności</h3>
+  <ul class="list">
+    <li><strong>Integralność semantyczna</strong> - poprawność typów danych i zakresów wartości, 
+    np. wiek nie może być ujemny</li>
+    <li><strong>Integralność encji</strong> - każda tabela musi posiadać klucz główny, 
+    który jednoznacznie identyfikuje rekordy</li>
+    <li><strong>Integralność referencyjna</strong> - każda wartość klucza obcego musi wskazywać 
+    na istniejący rekord w tabeli nadrzędnej</li>
+    <li><strong>Integralność dziedziny</strong> - wartości atrybutów muszą należeć 
+    do zdefiniowanej dziedziny</li>
+  </ul>
+
+  <div class="example">
+    <strong>Przykład:</strong> Jeśli usuniemy klienta, który ma zamówienia, 
+    integralność referencyjna może zostać naruszona. SZBD może to uniemożliwić 
+    lub automatycznie usunąć powiązane zamówienia (kaskadowe usuwanie).
+  </div>
+</section>
+
+<section id="normalizacja" class="section">
+  <h2>Normalizacja</h2>
+
+  <p>
+    Normalizacja to proces logicznego porządkowania struktury bazy danych 
+    w celu wyeliminowania nadmiarowości (redundancji) danych i zapobiegania anomaliom. 
+    Polega na rozkładaniu tabel na mniejsze, bardziej wyspecjalizowane tabele.
+  </p>
+
+  <h3>Postacie normalne</h3>
+  <ul class="list">
+    <li><strong>1NF (First Normal Form)</strong> - każde pole zawiera wartość atomową 
+    (niepodzielną) i istnieje klucz główny</li>
+    <li><strong>2NF (Second Normal Form)</strong> - spełnia 1NF oraz wszystkie atrybuty 
+    niekluczowe są w pełni zależne od całego klucza głównego</li>
+    <li><strong>3NF (Third Normal Form)</strong> - spełnia 2NF oraz nie występują 
+    zależności przechodnie (atrybuty niekluczowe zależą tylko od klucza głównego)</li>
+    <li><strong>BCNF (Boyce-Codd Normal Form)</strong> - zaostrzenie 3NF, 
+    każda zależność funkcyjna musi mieć po lewej stronie klucz</li>
+  </ul>
+
+  <div class="example">
+    <strong>Przykład:</strong> Zamiast przechowywać adres klienta przy każdym zamówieniu 
+    (redundancja), tworzymy oddzielną tabelę "Klienci" i łączymy ją z tabelą "Zamówienia" 
+    przez klucz obcy.
+  </div>
+</section>
+
+<section id="anomalia" class="section">
+  <h2>Anomalie danych</h2>
+
+  <p>
+    Anomalie to problemy wynikające ze złego projektowania bazy danych, 
+    które prowadzą do niespójności i trudności w zarządzaniu danymi.
+  </p>
+
+  <h3>Rodzaje anomalii</h3>
+  <ul class="list">
+    <li><strong>Anomalia wstawiania</strong> - niemożność dodania danych bez posiadania 
+    innych, niezwiązanych informacji (np. nie można dodać przedmiotu bez przypisania ucznia)</li>
+    <li><strong>Anomalia modyfikacji</strong> - konieczność zmiany tych samych danych 
+    w wielu miejscach, co może prowadzić do niespójności</li>
+    <li><strong>Anomalia usuwania</strong> - usunięcie rekordu prowadzi do utraty 
+    innych, niezwiązanych informacji (np. usunięcie ostatniego ucznia z przedmiotu 
+    usuwa też informacje o przedmiocie)</li>
+    <li><strong>Redundancja danych</strong> - niepotrzebne powielanie tych samych informacji 
+    w wielu miejscach, co zwiększa rozmiar bazy i ryzyko błędów</li>
+  </ul>
+
+  <div class="example">
+    <strong>Przykład:</strong> Jeśli adres klienta jest zapisany przy każdym zamówieniu, 
+    zmiana adresu wymaga aktualizacji wielu rekordów (anomalia modyfikacji).
+  </div>
+</section>
+
+<section id="erd" class="section">
+  <h2>Diagram ERD</h2>
+
+  <p>
+    ERD (Entity Relationship Diagram) to graficzna reprezentacja struktury bazy danych, 
+    która przedstawia encje, ich atrybuty oraz relacje między nimi. 
+    Jest to podstawowe narzędzie używane na etapie projektowania bazy danych.
+  </p>
+
+  <h3>Elementy diagramu ERD</h3>
+  <ul class="list">
+    <li><strong>Prostokąty</strong> - reprezentują encje (tabele)</li>
+    <li><strong>Elipsy</strong> - reprezentują atrybuty encji</li>
+    <li><strong>Romby</strong> - reprezentują relacje między encjami</li>
+    <li><strong>Linie</strong> - łączą encje z ich atrybutami i relacjami</li>
+  </ul>
+
+  <p>
+    Diagramy ERD pomagają zrozumieć strukturę bazy danych przed jej implementacją 
+    i są podstawą komunikacji między projektantami a klientami.
+  </p>
+</section>
+
+<section id="architektura" class="section">
+  <h2>Architektura systemów baz danych</h2>
+
+  <h3>Model ANSI/SPARC</h3>
+  <p>
+    Model ANSI/SPARC definiuje trójpoziomową architekturę systemów baz danych, 
+    która zapewnia niezależność danych od aplikacji.
+  </p>
+  <ul class="list">
+    <li><strong>Poziom wewnętrzny</strong> - opisuje fizyczne przechowywanie danych 
+    na nośnikach (pliki, indeksy, struktury pamięci)</li>
+    <li><strong>Poziom pojęciowy (logiczny)</strong> - definiuje logiczną strukturę 
+    całej bazy danych (tabele, relacje, ograniczenia)</li>
+    <li><strong>Poziom zewnętrzny</strong> - określa widoki danych dostępne 
+    dla poszczególnych użytkowników lub aplikacji</li>
+  </ul>
+
+  <h3>Rodzaje architektur fizycznych</h3>
+  <ul class="list">
+    <li><strong>Architektura jednowarstwowa</strong> - baza danych i aplikacja 
+    działają na tym samym komputerze (rozwiązanie lokalne)</li>
+    <li><strong>Architektura klient-serwer</strong> - aplikacja kliencka łączy się 
+    z serwerem bazy danych przez sieć</li>
+    <li><strong>Architektura trójwarstwowa</strong> - warstwa prezentacji, warstwa logiki 
+    biznesowej i warstwa danych są rozdzielone</li>
+    <li><strong>Architektura chmurowa</strong> - baza danych hostowana w chmurze 
+    z elastycznym skalowaniem zasobów</li>
+  </ul>
+</section>
+
+<section id="systemy" class="section">
+  <h2>Systemy baz danych</h2>
+
+  <h3>Systemy open source</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>PostgreSQL</h4>
+      <p>Zaawansowany system z pełnym wsparciem SQL i rozbudowanymi funkcjami</p>
+    </div>
+    <div class="card">
+      <h4>MySQL</h4>
+      <p>Popularny system używany w aplikacjach webowych</p>
+    </div>
+    <div class="card">
+      <h4>MariaDB</h4>
+      <p>Fork MySQL z dodatkowymi optymalizacjami i funkcjami</p>
+    </div>
+    <div class="card">
+      <h4>SQLite</h4>
+      <p>Lekka baza danych wbudowana w aplikacje mobilne i desktopowe</p>
+    </div>
+  </div>
+
+  <h3>Systemy komercyjne</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>Oracle Database</h4>
+      <p>Zaawansowany system dla dużych przedsiębiorstw</p>
+    </div>
+    <div class="card">
+      <h4>Microsoft SQL Server</h4>
+      <p>System zintegrowany z ekosystemem Microsoft</p>
+    </div>
+    <div class="card">
+      <h4>IBM Db2</h4>
+      <p>System dla środowisk mainframe i chmurowych</p>
+    </div>
+  </div>
+
+  <p style="margin-top: 30px;">
+    Wybór systemu bazy danych zależy od wielu czynników: wielkości projektu, 
+    budżetu, wymagań wydajnościowych oraz dostępnych kompetencji zespołu.
+  </p>
+</section>
+
+<section id="quiz" class="section quiz-section">
+  <div id="quiz-screen">
+    <div id="quiz-progress"></div>
+    <h2 id="quiz-question"></h2>
+    <p id="quiz-id"></p>
+    <div id="quiz-answers"></div>
+
+    <div class="quiz-controls">
+      <button id="prev-btn">Wstecz</button>
+      <button id="next-btn">Dalej</button>
+    </div>
+  </div>
+
+  <div id="quiz-result" class="quiz-result"></div>
+</section>
+
+</main>
+
+<footer>
+  <p>Jan Bysiewicz, Klasa 3J</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
